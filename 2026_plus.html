@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>💥给你的专属烟花🎆</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#000000">
+    <link rel="shortcut icon" type="image/png"
+        href="https://s3-us-west-2.amazonaws.com/s.cdpn.io/329180/firework-burst-icon-v2.png">
+    <link rel="icon" type="image/png"
+        href="https://s3-us-west-2.amazonaws.com/s.cdpn.io/329180/firework-burst-icon-v2.png">
+    <link rel="apple-touch-icon-precomposed"
+        href="https://s3-us-west-2.amazonaws.com/s.cdpn.io/329180/firework-burst-icon-v2.png">
+    <meta name="msapplication-TileColor" content="#000000">
+    <meta name="msapplication-TileImage"
+        content="https://s3-us-west-2.amazonaws.com/s.cdpn.io/329180/firework-burst-icon-v2.png">
+    <link rel="stylesheet" href="./css/style.css">
+    <style>
+        .canvas-container {
+            background-image: url("https://up.enterdesk.com/edpic/db/c9/3e/dbc93e900363616abd385c8ebb1328ec.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+        /* 图片展示容器样式 - 调整到页面下方 */
+        .image-container {
+            position: fixed;
+            bottom: 20%; /* 图片移到页面下方 */
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 998;
+            display: none;
+        }
+        .girl-image {
+            width: 280px; /* 适配手机屏幕调整尺寸 */
+            height: auto; /* 保持图片比例 */
+            max-height: 50vh; /* 限制最大高度，避免占满屏幕 */
+            border-radius: 15px;
+            object-fit: cover;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.9);
+            opacity: 0;
+            transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+            transform: scale(0.8);
+        }
+        .girl-image.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+        /* 祝福语动画 - 调整文字位置到页面上方 */
+        #wish_text {
+            position: fixed;
+            top: 10%; /* 祝福语移到页面上方 */
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 50px; /* 放大倒计时数字 */
+            color: #fff;
+            text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+            z-index: 997;
+            text-align: center;
+            width: 90%;
+            font-weight: bold;
+        }
+        /* 打字文字调整位置 */
+        .page_two {
+            position: fixed;
+            top: 20%; /* 打字文字移到祝福语下方 */
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 997;
+            width: 90%;
+        }
+        .type_words {
+            color: #fff;
+            font-size: 18px;
+            text-align: center;
+            text-shadow: 0 0 8px #000;
+            line-height: 1.5;
+        }
+        @keyframes wish {
+            0% { opacity: 0; transform: translate(-50%, 20px); }
+            50% { opacity: 1; transform: translate(-50%, 0); }
+            100% { opacity: 0; transform: translate(-50%, -20px); }
+        }
+    </style>
+    <script src="./js/jquery.min.js"
+        type="text/javascript"></script>
+    <script>
+        var shouci = true;
+        console.log(shouci);
+        function bodyPlayMusic() {
+            if (shouci) {
+                shouci = false;
+                audio.play();
+                console.log(shouci);
+            }
+        };
+    </script>
+</head>
+
+<body>
+    <a href="https://mp.weixin.qq.com/s/USf4znnsPY1FEYJ4ffUWnA" class="hide_buttom"
+        style="position: fixed;top: 4%;right: 10px;width: 35px;height: 35px;z-index: 999;background: #696969;border-radius: 50%;padding: 1.0px;text-align: center;color: #ddd;text-decoration: none;   clear: both; line-height: 35px; 	margin:auto;   font-size: 13px;   ">代码</a>
+    <a href="https://mp.weixin.qq.com/s/USf4znnsPY1FEYJ4ffUWnA" class="hide_buttom"
+        style="position: fixed;top: 10%;right: 10px;width: 35px;height: 35px;z-index: 999;background: #696969;border-radius: 50%;padding: 1.0px;text-align: center;color: #ddd;text-decoration: none;   clear: both; line-height: 35px; 	margin:auto;   font-size: 13px;   ">制作</a>
+    <a href="https://shop1621135718.v.weidian.com/decoration/shop-category/category.html?userid=1621135718&c=147821106&isOpen=false&wfr=c&spider_token=1e2f" class="hide_buttom"
+        style="position: fixed;top: 16%;right: 10px;width: 35px;height: 35px;z-index: 999;background: #696969;border-radius: 50%;padding: 1.0px;text-align: center;color: #ddd;text-decoration: none;   clear: both; line-height: 35px; 	margin:auto;   font-size: 13px;   ">红包</a>
+    
+    <img id="music_ico" onclick="" alt="" style=" display: inline; float: right;  ">
+
+    <audio id="audioDom" src="https://sf6-cdn-tos.douyinstatic.com/obj/ies-music/7170534431801838367.mp3" preload="auto"
+        loop="loop"></audio>
+
+    <div id="yhBtn"
+        style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:999;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff ; font-size:15px">
+        <p>💥点爆</p>
+        <img style="width:64px;margin-bottom:24px "
+            src="https://p9.toutiaoimg.com/img/tos-cn-i-qvj2lq49k0/060990dac854444ab7a927b5b3311fe4~tplv-tt-shrink:640:0.image">
+    </div>
+
+    <!-- 图片展示容器 -->
+    <div class="image-container" id="imageContainer">
+        <img src="" alt="女生照片" class="girl-image" id="girlImage">
+    </div>
+
+    <!-- App -->
+    <div class="container">
+        <div class="loading-init">
+            <div class="loading-init__header"></div>
+            <div class="loading-init__status"></div>
+        </div>
+        <div class="stage-container remove">
+            <div class="page_two hide">
+                <div class="type_words" id="contents"></div>
+            </div>
+            <div class="canvas-container">
+                <canvas id="trails-canvas"></canvas>
+                <canvas id="main-canvas"></canvas>
+                <canvas id="snow-canvas" style="opacity: 0.5;"></canvas>
+                <div id="wish_text" />
+            </div>
+        </div>
+    </div>
+
+    <!-- partial -->
+    <script type="text/javascript" src="./js/common.js"></script>
+    <script type="text/javascript" src="./js/script.js"></script>
+    <script type="text/javascript">
+        function musicPlay(isPlay) {
+            var media = document.querySelector('#audioDom');
+            if (isPlay && media.paused) {
+                media.play();
+            }
+            if (!isPlay && !media.paused) {
+                media.pause();
+            }
+        }
+        function musicInBrowserHandler() {
+            setTimeout(function () {
+                musicPlay(true)
+            }, 0)
+        }
+        document.body.addEventListener('touchstart', musicInBrowserHandler);
+        document.body.addEventListener('click', musicInBrowserHandler);
+
+        // 图片数组 - 新图片放在第一位，其余图片顺序反转
+        const girlImages = [
+            // 新提供的图片（第一位）
+            "https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/554b6b8d869841efb2c50eb9de07a412.jpg~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=202602161556506AB11B28165316486B4A&rrcfp=dafada99&x-expires=2087452611&x-signature=7cd1v32%2Bwgnrsna11FOnMZR9X%2Fk%3D",
+            // 原有图片顺序反转
+            "https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/c4c43ceaeb564ef09c6cdde8a2dd390d.jpg~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=20260216155039460960FBDAB967575132&rrcfp=dafada99&x-expires=2087452239&x-signature=cMtCmPfN5IVSj4sA9SJfUWSMW38%3D",
+            "https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/46c55ea83fbc4aeba515e2649e0f84a0.jpg~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=20260216155039460960FBDAB967575132&rrcfp=dafada99&x-expires=2087452239&x-signature=m0al2t3Y2k%2BZt7FLnxzHROIFv9M%3D",
+            "https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/cce2143052764f5f80cc7588de2f2208.jpg~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=20260216155039460960FBDAB967575132&rrcfp=dafada99&x-expires=2087452239&x-signature=SrEacU862nGO15kxQiGmqttinAY%3D",
+            "https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/65f624c3df074a2391562264cb8abd58.jpg~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=20260216155039460960FBDAB967575132&rrcfp=dafada99&x-expires=2087452239&x-signature=YRbhDP4yoxlTRDDazNRWW4g%2FOiI%3D",
+            "https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/27f4f6a7cf964acb9a006ab80ed7eb7f.jpg~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=20260216155039460960FBDAB967575132&rrcfp=dafada99&x-expires=2087452239&x-signature=mesSDYcnJUNvVmorj1vvlMhFnuQ%3D",
+            "https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/a9b6bbff0cee4b38af24defc3fa1a6f2.jpg~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=20260216155039460960FBDAB967575132&rrcfp=dafada99&x-expires=2087452239&x-signature=jl6kqqCsJU%2B4x0tisup%2BsqK8Zm0%3D",
+            "https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/0baf263170a1485aa77c7f5f3e27fedf.jpg~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=20260216155039460960FBDAB967575132&rrcfp=dafada99&x-expires=2087452239&x-signature=1qJGM%2BPvOMCEbtO7yOa7dVK2kQs%3D",
+            "https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/e70ef11faa57412295aad114f7d24c68.jpg~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=20260216155039460960FBDAB967575132&rrcfp=dafada99&x-expires=2087452239&x-signature=%2FOji4vVyY98lYeA9ebk1N7vGvuw%3D",
+            "https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/a5dbe1aed8544e66b195568421158b28.jpg~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=20260216155039460960FBDAB967575132&rrcfp=dafada99&x-expires=2087452239&x-signature=edtS7gFj5ieSn0Kuw0ALJaNELWU%3D"
+        ];
+        
+        // 展示图片的函数
+        function showGirlImages() {
+            const imageContainer = document.getElementById('imageContainer');
+            const girlImage = document.getElementById('girlImage');
+            let currentIndex = 0;
+            
+            // 显示图片容器
+            imageContainer.style.display = 'block';
+            
+            // 定义显示下一张图片的函数
+            function showNextImage() {
+                if (currentIndex < girlImages.length) {
+                    // 先隐藏当前图片
+                    girlImage.classList.remove('show');
+                    
+                    // 延迟更换图片并显示
+                    setTimeout(() => {
+                        girlImage.src = girlImages[currentIndex];
+                        girlImage.classList.add('show');
+                        currentIndex++;
+                        
+                        // 4秒切换一张图片
+                        setTimeout(showNextImage, 4000);
+                    }, 1000);
+                } else {
+                    // 所有图片展示完毕后循环播放
+                    currentIndex = 0;
+                    setTimeout(showNextImage, 1000);
+                }
+            }
+            
+            // 开始展示第一张图片
+            showNextImage();
+        }
+
+        // 核心修改：点击事件添加321倒计时后立即放烟花
+        $('#yhBtn').click(e => {
+            $('#yhBtn').hide()
+            
+            // 321倒计时逻辑
+            let count = 3
+            const countdownTimer = setInterval(() => {
+                // 在wish_text位置显示倒计时数字
+                $('#wish_text').text(count)
+                count--
+                
+                // 倒计时结束
+                if (count < 0) {
+                    clearInterval(countdownTimer)
+                    $('#wish_text').text('') // 清空倒计时数字
+                    
+                    // 倒计时结束后立即执行烟花等逻辑（移除原有的3800ms延迟）
+                    start()
+                    fireworks();
+                    showGirlImages();
+                    
+                    // 音乐和祝福语逻辑保持原有2000ms延迟不变
+                    setTimeout(() => {
+                        function audioAutoPlay() {
+                            var audio = document.getElementById('audioDom');
+                            audio.play();
+                        }
+                        audioAutoPlay();
+                        wishFun(); 
+                    }, 2000)
+                    
+                    console.log(updateConfig({ autoLaunch: true }));
+                }
+            }, 1000) // 每秒更新一次倒计时
+        })
+
+        function fireworks() {
+            $('.page_two').removeClass('hide');
+        }
+
+        function wishFun() {
+            const wish = [
+                '2026',
+                '新年快乐',
+                "Happy New Year",
+                "祝你在新的一年越来越好，每天都很开心",
+                "越来越漂亮",
+            ];
+            const text = document.getElementById('wish_text');
+            text.style.height = '120px';
+            text.style.fontSize = '20px'; // 恢复祝福语原字体大小
+            if (text.classList.contains('wish_text')) {
+                text.classList.remove("wish_text");
+            }
+            let i = -1;
+            var timer = null;
+            clearInterval(timer);
+            timer = setInterval(() => {
+                if (Math.random() * 100 > 2) {
+                    if (i < wish.length - 1) {
+                        i += 1;
+                    } else {
+                        i = 0; 
+                    }
+                    text.innerText = wish[i];
+                    text.style.animation = 'wish 4s infinite';
+                }
+            }, 4000);
+        }
+
+        function start() {
+            var text = [
+                'ʸᵒᵘ ᵃʳᵉ ᵗʰᵉ ᵒⁿˡʸ ᵇᵉˢᵗ ᶠᵒʳ ᵐᵉ.',
+                "于我而言，廖雅锌你是最好且是唯一❤️",
+                "新年快乐🎆"
+            ]
+            var str = text.join('<br><br>')
+            var str_ = ''
+            var i = 0
+            var content = document.getElementById('contents')
+            var timer = setInterval(() => {
+                if (str_.length < str.length) {
+                    str_ += str[i++]
+                    content.innerHTML = '<p>' + str_ + '<span class="xx" style="opacity: 1;color: red;">❤</span></p>'
+                } else {
+                    clearInterval(timer)
+                    content.innerHTML = '<p>' + str_ + '</p>'
+                }
+            }, 100)
+        }
+    </script>
+    <script type="text/javascript" src="./js/other.js"></script>
+    <script type="text/javascript" src="./js/snow.js"></script>
+</body>
+
+</html>
